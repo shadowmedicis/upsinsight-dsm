@@ -1,0 +1,32 @@
+# UPS Insight for DSM: UPS monitoring.
+# DSM copies this unit to /usr/local/lib/systemd/system when the package is installed and
+# removes it when the package is removed; it starts and stops with the package.
+# DSM never enables it for a third-party package: the root route is `upsi root`, run by a DSM
+# Task Scheduler task (engine/src/rootcmd.cpp). That command runs the program as root only if it
+# matches this fingerprint, written at build time from the packaged binary; DSM installs this
+# file owned by root, so the package account cannot change it.
+# upsi-sha256: (filled in when the package is built)
+[Unit]
+Description=UPS Insight for DSM monitoring
+After=pkgctl-upsinsight.service
+PartOf=pkgctl-upsinsight.service
+ConditionPathExists=/var/packages/upsinsight/target/bin/upsi
+
+[Service]
+Type=simple
+# Starts as root, then splits at once (see engine/src/daemon.cpp):
+#  - the monitor becomes the package's service account (sc-upsinsight) with no capability;
+#    it reads DSM's NUT server like any network client;
+#  - a small helper stays root with only CAP_DAC_OVERRIDE (reach the NUT driver's socket) and
+#    CAP_KILL (stop the monitor), and forwards only battery-test, beeper and battery.date
+#    commands. The bounding set below also covers the switch itself.
+ExecStart=/var/packages/upsinsight/target/bin/upsi daemon --var /var/packages/upsinsight/var
+Environment=UPSI_ENABLED_FLAG=/var/packages/upsinsight/enabled
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_FOWNER CAP_KILL CAP_SETUID CAP_SETGID CAP_SETPCAP
+Nice=10
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=30
+
+[Install]
+WantedBy=pkgctl-upsinsight.service

@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Local harness: stands in for the DSM desktop so the interface can be worked on
+     without a NAS. tools/dev_server.py serves this page and bridges api.cgi. -->
+<html><head><meta charset="utf-8"><title>UPS Insight — harness</title>
+<link rel="stylesheet" href="/src/style.css">
+<style>
+  body { margin:0; background:#2d4a6b; font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .fake-window { position:absolute; left:20px; top:20px; background:#fff; border-radius:8px; box-shadow:0 8px 30px rgba(10,20,40,.4); overflow:hidden; display:flex; flex-direction:column; }
+  .fake-title { height:44px; flex:none; display:flex; align-items:center; gap:10px; padding:0 16px; font-weight:600; border-bottom:1px solid #dfe5ec; }
+  .fake-title img { width:22px; height:22px; }
+  .fake-body { position:relative; flex:1; }
+</style></head>
+<body><div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.min.js"></script>
+<script>
+  window.UPSI_DEV_BASE = '/';
+  window.SYNO = { namespace: function () {}, SDS: { App: {}, Session: { lang: new URLSearchParams(location.search).get('lang') || 'enu', SynoToken: '' } } };
+  window.confirm = function () { return true; };   // dialogs would block headless screenshots
+  window.UPSI_H = +new URLSearchParams(location.search).get('h') || 0;   // taller window for long screens
+  Vue.component('v-app-instance', { template: '<div><slot/></div>' });
+  Vue.component('v-app-window', { props: ['width', 'height'], data: function () { return { h: window.UPSI_H }; }, template: '<div class="fake-window" :style="{width: width+\'px\', height: ((h || +height)+44)+\'px\'}"><div class="fake-title"><img src="/dev/icon.svg">UPS Insight</div><div class="fake-body"><slot/></div></div>' });
+</script>
+<script src="/src/upsinsight.js"></script>
+<script>
+  var vm = new SYNO.SDS.App.UPSInsight.Instance().$mount('#app');
+  var p = new URLSearchParams(location.search);
+  if (p.get('range')) vm.range = p.get('range');
+  // ?unplug=1: a UPS without test commands (Eaton Ellipse ECO): the guided test is offered
+  if (p.get('unplug')) vm.$watch('state', function (s) { if (s && s.can && s.can.deep !== 'not_supported') { s.can.quick = s.can.deep = 'not_supported'; s.can.unplug = ''; } }, { immediate: true });
+  // ?nocmd=1: as on a NAS where commands to the UPS are not enabled (monitoring only)
+  if (p.get('nocmd')) vm.$watch('state', function (s) { if (s && s.nut && s.nut.commands !== false) { s.nut.commands = false; s.nut.route = ''; } }, { immediate: true });
+  if (p.get('view')) vm.view = p.get('view');
+  if (p.get('tab')) setTimeout(function () { vm.tab = p.get('tab'); }, 50);
+</script></body></html>

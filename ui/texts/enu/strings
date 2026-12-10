@@ -1,0 +1,17 @@
+[app]
+title = "UPS Insight"
+
+[notify]
+title = "UPS Insight"
+onBattery = "The UPS is on battery (input {0} V). Charge {1} %, about {2} min of runtime."
+powerRestored = "Utility power is back after {0} s on battery."
+lowBattery = "UPS battery low: {0} %, about {1} min left."
+replaceBattery = "The UPS asks for its battery to be replaced."
+linkLost = "UPS Insight lost the link with the UPS ({0})."
+inputOut = "Input voltage {0} V is outside {1}–{2} V."
+testFailed = "The {0} battery test ended as: {1}."
+sohLow = "UPS battery State of Health is down to {0} % (estimate)."
+irHigh = "UPS battery internal resistance is up {0} % (estimate)."
+batteryOld = "The UPS battery is {0} years old."
+plugBack = "Plug the UPS back into the wall socket now: the guided battery test is over (charge {0} %)."
+frequencyOut = "Input frequency {0} Hz is outside {1} Hz ± {2}."

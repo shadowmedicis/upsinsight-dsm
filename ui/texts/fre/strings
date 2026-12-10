@@ -1,0 +1,17 @@
+[app]
+title = "UPS Insight"
+
+[notify]
+title = "UPS Insight"
+onBattery = "L'onduleur est sur batterie (entrée {0} V). Charge {1} %, environ {2} min d'autonomie."
+powerRestored = "Le secteur est revenu après {0} s sur batterie."
+lowBattery = "Batterie de l'onduleur faible : {0} %, environ {1} min restantes."
+replaceBattery = "L'onduleur demande le remplacement de sa batterie."
+linkLost = "UPS Insight a perdu la liaison avec l'onduleur ({0})."
+inputOut = "La tension d'entrée {0} V est hors de la plage {1}–{2} V."
+testFailed = "Le test de batterie {0} s'est terminé ainsi : {1}."
+sohLow = "L'état de santé de la batterie de l'onduleur est descendu à {0} % (estimation)."
+irHigh = "La résistance interne de la batterie de l'onduleur a augmenté de {0} % (estimation)."
+batteryOld = "La batterie de l'onduleur a {0} ans."
+plugBack = "Rebranchez maintenant l'onduleur sur la prise murale : le test guidé de la batterie est terminé (charge {0} %)."
+frequencyOut = "Fréquence d'entrée de {0} Hz hors de {1} Hz ± {2}."

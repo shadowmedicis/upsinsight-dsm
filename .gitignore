@@ -1,0 +1,12 @@
+.DS_Store
+/build/
+/engine/build/
+# reference clones, fetched separately (see README)
+/upstream/nut/
+/spksrc/
+__pycache__/
+*.spk
+*.log
+
+# local secrets (GitHub token): never committed
+/.secrets/

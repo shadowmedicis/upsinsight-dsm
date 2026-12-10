@@ -1,0 +1,7 @@
+bin:bin/upsi
+bin:ui/api.cgi
+rsc:ui/upsinsight.js
+rsc:ui/style.css
+rsc:ui/images
+rsc:ui/texts
+rsc:share/upsinsight

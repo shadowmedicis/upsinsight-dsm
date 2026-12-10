@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9bf4"/><stop offset="1" stop-color="#0b5cc0"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3ebf5"/></linearGradient>
+    <linearGradient id="cell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fcf7a"/><stop offset="1" stop-color="#1e9e52"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="44" y="40" width="168" height="176" rx="22" fill="#08408a" opacity=".25" transform="translate(0 6)"/>
+  <rect x="44" y="40" width="168" height="176" rx="22" fill="url(#body)"/>
+  <!-- battery -->
+  <rect x="66" y="66" width="114" height="76" rx="12" fill="#f4f8fd" stroke="#5f7693" stroke-width="8"/>
+  <rect x="180" y="90" width="12" height="28" rx="4" fill="#5f7693"/>
+  <rect x="78" y="78" width="90" height="52" rx="6" fill="url(#cell)"/>
+  <!-- bolt -->
+  <path d="M131 70 L104 110 H123 L117 140 L146 98 H127 Z" fill="#ffffff" stroke="#0b5cc0" stroke-width="5" stroke-linejoin="round"/>
+  <!-- pulse strip -->
+  <rect x="60" y="174" width="136" height="26" rx="13" fill="#eaf2fc"/>
+  <polyline points="70,187 96,187 106,177 118,197 130,181 138,187 164,187" fill="none" stroke="#1f7ae0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="182" cy="187" r="7" fill="#23c063" stroke="#ffffff" stroke-width="2"/>
+</svg>

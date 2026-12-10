@@ -1,0 +1,18 @@
+{
+    "upsinsight.js": {
+        "SYNO.SDS.App.UPSInsight.Instance": {
+            "type": "app",
+            "title": "UPS Insight",
+            "appWindow": "SYNO.SDS.App.UPSInsight.Instance",
+            "allUsers": false,
+            "allowMultiInstance": false,
+            "hidden": false,
+            "icon": "images/UPSInsight_{0}.png",
+            "texts": "texts",
+            "preloadTexts": [
+                "notify:title", "notify:onBattery", "notify:powerRestored", "notify:lowBattery", "notify:replaceBattery",
+                "notify:linkLost", "notify:inputOut", "notify:testFailed", "notify:sohLow", "notify:irHigh", "notify:batteryOld"
+            ]
+        }
+    }
+}
