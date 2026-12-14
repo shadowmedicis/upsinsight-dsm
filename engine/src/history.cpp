@@ -61,6 +61,9 @@ Json readMinutes(const std::string& var, long long from, long long to, int maxPo
     // rows on disk, then the last 24 h the daemon still holds in memory (written once an hour);
     // processed one at a time: a year is half a million rows
     long long lastOnDisk = 0;
+    // energy: each row is one minute at its average power
+    double energyWh = 0, peakW = 0;
+    long long energyMin = 0;
     auto add = [&](const std::vector<double>& v) {
         long long t = (long long)v[0];
         if (t < from || t > to) return;
@@ -81,6 +84,7 @@ Json readMinutes(const std::string& var, long long from, long long to, int maxPo
         b.hzMax = std::max(b.hzMax, v[11]);
         if (v[12] > 0) { b.outV += v[12]; b.outN++; }
         b.loadW += v[13];
+        if (v[13] > 0) { energyWh += v[13] / 60.0; energyMin++; peakW = std::max(peakW, v[13]); }
         b.boost += v[14];
         b.trim += v[15];
     };
@@ -129,6 +133,9 @@ Json readMinutes(const std::string& var, long long from, long long to, int maxPo
     res["columns"] = cols;
     res["bucketS"] = bucket;
     res["points"] = pts;
+    res["energyWh"] = std::round(energyWh * 10) / 10;
+    res["energyMinutes"] = energyMin;
+    res["peakW"] = std::round(peakW);
     return res;
 }
 

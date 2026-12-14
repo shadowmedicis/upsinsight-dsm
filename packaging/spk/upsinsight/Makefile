@@ -17,7 +17,7 @@ MAINTAINER = shadowmedicis
 DISPLAY_NAME = UPS Insight
 DESCRIPTION = UPS battery health inside DSM: live power path, State of Health and internal resistance estimates, safe battery tests that never drain the battery, power events history: outages, voltage sags and surges, frequency; replacement planning and alerts. Works alongside DSM\'s own UPS support and never changes it.
 DESCRIPTION_FRE = Santé de la batterie de l\'onduleur dans DSM : chemin de l\'énergie en direct, estimation de l\'état de santé et de la résistance interne, tests de batterie sûrs qui ne la vident jamais, historique des événements secteur : coupures, creux de tension, surtensions, fréquence ; prévision du remplacement et alertes. Fonctionne à côté de la prise en charge UPS de DSM, sans jamais la modifier.
-CHANGELOG = "First stable release: live power path, battery State of Health, internal resistance and replacement planning, safe battery tests governed by the remaining charge, a guided unplug test for UPSs that cannot test themselves, power events history kept 1 to 365 days (outages, voltage sags and surges, frequency), DSM notifications. Commands to the UPS through a one-time DSM Task Scheduler step. Works alongside DSM's own UPS support and never changes it."
+CHANGELOG = "Energy used, average and peak power, yearly estimate and cost per kWh on Power events. Outlet groups (Main, Eaton PowerShare) and their state on the Overview, with an event when the UPS switches one off or on. Eaton Ellipse ECO energy saving shown with a warning when it controls an outlet. The UPS beeper can be turned back on after a mute."
 HOMEPAGE = https://github.com/shadowmedicis/upsinsight-dsm
 LICENSE = MIT
 

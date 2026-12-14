@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+Features found in Eaton Intelligent Power Protector, APC PowerChute Personal Edition and CyberPower PowerPanel, built on what DSM's NUT server already reports. No new command or setting is sent to the UPS.
+
+- **Energy** on Power events: energy used (kWh), average and peak power over the chosen period, the yearly figure at this rate, and the cost when a price per kWh is set (Alerts & shutdown › Power quality). Marked *est.* when the power is the NAS draw entered in the battery profile.
+- **Outlet groups** on the Overview: Main outlet and Eaton PowerShare outlets or load segments, with their state. An event is logged when the UPS switches an outlet group off or back on.
+- **UPS alarm back on**: after a mute or a disable, the beeper button turns the alarm back on (`beeper.enable`, already in the allowed commands), as PowerChute and PowerPanel do.
+- **Eaton Ellipse ECO energy saving**: `outlet.power` is read as the energy-saving threshold (VA), not as a measurement. When energy saving controls a PowerShare outlet, the Overview warns that the UPS cuts it whenever the Main outlet draws less than that threshold.
+
 ## 1.0.0 — first stable release
 
 Live power path, battery State of Health, internal resistance and replacement planning, safe battery tests governed by the remaining charge, a guided unplug test for UPSs that cannot test themselves, power events history kept 1 to 365 days (outages, voltage sags and surges, frequency), DSM notifications, English and French. Commands to the UPS through a one-time DSM Task Scheduler step. Packages for x64, aarch64, armv7 and evansport, DSM 7.1 and later.

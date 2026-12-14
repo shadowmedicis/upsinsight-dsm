@@ -23,7 +23,7 @@ class Env:
     """A simulated UPS, a data folder and (optionally) the daemon."""
     port = 13493
 
-    def __init__(self, speed=1, synoinfo='ups_safeshutdown_time="5"\n', outage_at=0, settings=None, daemon=True, incidents=(), charge_low=10, prepare=None, profile="apc", sockdir=None, unplug=False, batt_date="", no_reason=False):
+    def __init__(self, speed=1, synoinfo='ups_safeshutdown_time="5"\n', outage_at=0, settings=None, daemon=True, incidents=(), charge_low=10, prepare=None, profile="apc", sockdir=None, unplug=False, batt_date="", no_reason=False, extra=()):
         Env.port += 1
         self.dir = Path(tempfile.mkdtemp(prefix="upsi-test-"))
         self.var, self.run = self.dir / "var", self.dir / "run"
@@ -55,6 +55,7 @@ class Env:
             args += ["--batt-date", batt_date]
         if no_reason:
             args += ["--no-reason"]
+        args += list(extra)
         self.fake_log = open(self.dir / "fake.log", "w")
         self.procs = [subprocess.Popen(args, stdout=self.fake_log, stderr=subprocess.STDOUT)]
         time.sleep(0.6)
@@ -146,6 +147,10 @@ check("load.off refused", not r.get("ok"), str(r))
 code, r = env.cgi("POST", "m=beeper", {"command": "beeper.mute"})
 st = env.wait(lambda s: s["state"]["ups"]["beeper"] == "muted", 10)["state"]
 check("beeper muted through the driver socket", r.get("ok") and st["ups"]["beeper"] == "muted", str(r))
+check("alarm can be turned back on", st["can"].get("beeperOn") == "beeper.enable", str(st["can"]))
+code, r = env.cgi("POST", "m=beeper", {"command": "beeper.enable"})
+st = env.wait(lambda s: s["state"]["ups"]["beeper"] == "enabled", 10)["state"]
+check("beeper back on through the driver socket", r.get("ok") and st["ups"]["beeper"] == "enabled", str(r))
 check("nothing else reached the UPS", "load.off" not in env.fake() and "shutdown" not in env.fake(), env.fake())
 
 print("quick test")
@@ -246,6 +251,8 @@ while True:
 cols = h["columns"]
 pts = h["points"]
 check("history API: per-minute rows with frequency and AVR columns", "hzMin" in cols and "boostS" in cols and len(pts) >= 1, str(cols))
+check("history API: energy used, minutes and peak power over the period", h.get("energyWh", 0) > 0 and h.get("energyMinutes", 0) >= 1 and 50 < h.get("peakW", 0) < 200,
+      str({k: h.get(k) for k in ("energyWh", "energyMinutes", "peakW")}))
 check("history API: the sag's minimum voltage is in the rows", min([p[cols.index("inMin")] for p in pts if p[cols.index("inMin")] > 0] or [999]) <= 198, str(pts)[:300])
 env.close()
 
@@ -262,8 +269,31 @@ st = env.wait(lambda s: any(i["type"] == "outage" for i in s["state"]["incidents
 out = [i for i in st["incidents"]["recent"] if i["type"] == "outage"]
 check("outage recorded without input voltage", out and out[0]["durationS"] >= 20 and out[0]["chargeStart"] == 100, str(out))
 check("no sag or surge invented", not any(i["type"] in ("sag", "swell") for i in st["incidents"]["recent"]))
+ol = u.get("outlets") or []
+check("outlet groups: Main and the two PowerShare outlets, none ECO-controlled", [o["desc"] for o in ol] == ["Main Outlet", "PowerShare Outlet 1", "PowerShare Outlet 2"]
+      and not any(o["eco"] for o in ol) and ol[2]["status"] == "on", str(ol))
+check("Ellipse ECO: outlet.power read as the energy-saving threshold, not as a measurement", u.get("ecoThresholdVA") == 25 and "va" not in ol[0], str((u.get("ecoThresholdVA"), ol[:1])))
 _, n = env.cgi(query="m=nut")
 check("NUT descriptions: empty rather than 'Description unavailable'", all(v.get("desc", "") != "Description unavailable" for v in n["nut"]["vars"]))
+env.close()
+
+print("Ellipse ECO energy saving: PowerShare 2 cut by the UPS")
+env = Env(profile="eaton", synoinfo=None, extra=["--eaton-eco", "yes", "--eaton-outlet2-off-at", "5"])
+st = env.state()["state"]
+check("ECO-controlled outlet reported", st["ups"]["outlets"][2]["eco"] is True and not st["ups"]["outlets"][1]["eco"], str(st["ups"]["outlets"]))
+st = env.wait(lambda s: any(e["code"] == "outletOff" for e in s["state"]["events"]), 20)["state"]
+ev = [e for e in st["events"] if e["code"] == "outletOff"]
+check("outlet switched off by the UPS: warning event with its name", ev and ev[0]["level"] == "warning" and ev[0]["args"][0] == "PowerShare Outlet 2" and ev[0]["args"][1] is True, str(ev))
+check("nothing sent to the UPS for it", "SET" not in env.fake() and "INSTCMD" not in env.fake(), env.fake()[-300:])
+env.close()
+
+print("energy price setting")
+env = Env(daemon=False)
+_, r = env.cgi("POST", "m=settings", {"power": {"price": -3, "currency": "EUR\u0001xxxxxxxx"}})
+pw = r.get("settings", {}).get("power", {})
+check("price bounded at 0, currency printable and short", pw.get("price") == 0 and pw.get("currency") == "EURxxx", str(pw))
+_, r = env.cgi("POST", "m=settings", {"power": {"price": 0.25167, "currency": "ab€€"}})
+check("price kept to 4 decimals, currency not cut inside a character", r["settings"]["power"]["price"] == 0.2517 and r["settings"]["power"]["currency"] == "ab€", str(r["settings"]["power"]))
 env.close()
 
 print("restart in the middle of a minute")

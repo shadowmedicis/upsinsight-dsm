@@ -15,7 +15,7 @@ Json defaultSettings() {
                  "soh": true, "sohBelow": 70, "ir": true, "irAbove": 50, "age": true, "ageYears": 4,
                  "testFailed": true, "inputRange": false, "inputLow": 207, "inputHigh": 253, "linkLost": true,
                  "frequency": false},
-      "power": {"sagPct": 10, "swellPct": 10, "freqTol": 1.0},
+      "power": {"sagPct": 10, "swellPct": 10, "freqTol": 1.0, "price": 0, "currency": ""},
       "tests": {"floor": 60, "minRuntimeMin": 15, "minVoltage": 0, "maxMinutes": 30,
                 "quick": "monthly", "deep": "quarterly", "day": 1, "hour": 3},
       "history": {"days": 30, "debug": true}
@@ -47,7 +47,16 @@ bool boolOr(const Json& v, bool def) { return v.isBool() ? v.b() : def; }
 std::string text(const Json& v, size_t max) {
     std::string s;
     for (char c : v.str()) if ((unsigned char)c >= 0x20 && c != 0x7f) s += c;
-    if (s.size() > max) s.resize(max);
+    if (s.size() > max) {
+        s.resize(max);
+        size_t n = s.size();   // not inside a UTF-8 character
+        while (n > 0 && ((unsigned char)s[n - 1] & 0xC0) == 0x80) n--;
+        if (n > 0 && ((unsigned char)s[n - 1] & 0xC0) == 0xC0) {
+            unsigned char lead = (unsigned char)s[n - 1];
+            size_t need = lead >= 0xF0 ? 4 : lead >= 0xE0 ? 3 : 2;
+            if (s.size() - (n - 1) < need) s.resize(n - 1);
+        }
+    }
     return s;
 }
 
@@ -110,6 +119,9 @@ Json sanitizeSettings(const Json& c) {
     o["power"]["sagPct"] = clampInt(pw.get("sagPct"), 10, 3, 30);
     o["power"]["swellPct"] = clampInt(pw.get("swellPct"), 10, 3, 30);
     o["power"]["freqTol"] = std::round(clampNum(pw.get("freqTol"), 1.0, 0.2, 5.0) * 10) / 10;
+    // electricity price per kWh for the energy cost (0: not shown) and its currency symbol
+    o["power"]["price"] = std::round(clampNum(pw.get("price"), 0, 0, 100) * 10000) / 10000;
+    o["power"]["currency"] = text(pw.get("currency"), 6);
 
     // history and incidents kept 1 day to 1 year (default 1 month); "minuteDays" was its name in 0.1.0 builds
     const Json& h = c.get("history");

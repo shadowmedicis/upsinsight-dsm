@@ -7,7 +7,7 @@
 #   make release build the SPK for every CPU family (ARCHS)
 #   make clean
 # CHANNEL=stable: no diagnostic file and no debug log; CHANNEL=beta: both, and Package Center shows "beta".
-VERSION  ?= 1.0.0
+VERSION  ?= 1.1.0
 REV      ?= 1
 CHANNEL  ?= stable
 ARCH     ?= x64-7.1

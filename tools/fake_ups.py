@@ -53,6 +53,8 @@ class Sim:
         self.charge_low = 10
         self.profile = "apc"
         self.effects = {}           # kind -> real time it ends
+        self.outlet2 = "on"         # Eaton profile: PowerShare 2 status, and whether energy saving controls it
+        self.eco2 = "no"
 
     def step(self):
         now = time.time()
@@ -149,7 +151,10 @@ class Sim:
                     "output.frequency.nominal": "50", "output.voltage": "230.0", "output.voltage.nominal": "230", "ups.delay.start": "30",
                     "ups.firmware": "02", "ups.load": "0", "ups.mfr": "EATON", "ups.model": "Ellipse ECO 650", "ups.power.nominal": "650",
                     "ups.productid": "ffff", "ups.realpower": "0", "ups.serial": "000000000", "ups.timer.start": "-1", "ups.vendorid": "0463",
-                    "ups.status": "OB DISCHRG" if on_batt else "OL"})
+                    "ups.status": "OB DISCHRG" if on_batt else "OL",
+                    # PowerShare outlets; outlet.power above is the energy-saving threshold (VA), not a reading
+                    "outlet.1.desc": "PowerShare Outlet 1", "outlet.1.id": "2", "outlet.1.status": "on", "outlet.1.switchable": "no",
+                    "outlet.2.desc": "PowerShare Outlet 2", "outlet.2.id": "3", "outlet.2.status": self.outlet2, "outlet.2.switchable": self.eco2})
         return out
 
     def instcmd(self, cmd):
@@ -290,6 +295,8 @@ def main():
     ap.add_argument("--no-reason", action="store_true", help="no input.transfer.reason, as DSM's NUT 2.7.4 APC driver")
     ap.add_argument("--batt-date", default="", help="battery.date to report (APC factory default: 2001/09/25)")
     ap.add_argument("--profile", choices=["apc", "eaton"], default="apc")
+    ap.add_argument("--eaton-eco", choices=["no", "yes"], default="no", help="eaton: energy saving controls PowerShare 2")
+    ap.add_argument("--eaton-outlet2-off-at", type=float, default=0, help="eaton: PowerShare 2 goes off this many seconds after start")
     a = ap.parse_args()
     sim = Sim(a.speed)
     if a.batt_date:
@@ -300,7 +307,16 @@ def main():
     if a.profile == "eaton":
         sim.CMDS = Sim.EATON_CMDS
         sim.RW = {"battery.charge.low": ("STRING:5", None), "input.transfer.high": ("STRING:5", None),
-                  "input.transfer.low": ("STRING:5", None), "ups.delay.shutdown": ("STRING:10", None)}
+                  "input.transfer.low": ("STRING:5", None), "ups.delay.shutdown": ("STRING:10", None),
+                  "outlet.power": ("ENUM", ["10", "25", "60"]), "outlet.2.switchable": ("STRING:3", None),
+                  "ups.delay.start": ("STRING:10", None)}
+        sim.eco2 = a.eaton_eco
+        if a.eaton_outlet2_off_at:
+            def outlet_off(at=a.eaton_outlet2_off_at):
+                time.sleep(at)
+                with LOCK:
+                    sim.outlet2 = "off"
+            threading.Thread(target=outlet_off, daemon=True).start()
     for spec in a.incident:
         kind, _, when = spec.partition("@")
         at, _, dur = when.partition(":")

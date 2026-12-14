@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 import argparse
 _ap = argparse.ArgumentParser()
 _ap.add_argument("binary"); _ap.add_argument("port", nargs="?", type=int, default=8765)
+_ap.add_argument("--fake", action="append", default=[], help="extra argument for fake_ups.py, e.g. --fake=--profile --fake=eaton")
 _ap.add_argument("--speed", default="1"); _ap.add_argument("--no-demo", action="store_true"); _ap.add_argument("--no-daemon", action="store_true")
 A = _ap.parse_args()
 UPSI = os.path.abspath(A.binary)
@@ -68,7 +69,7 @@ class Handler(SimpleHTTPRequestHandler):
 def main():
     (WORK / "var").mkdir()
     procs = [subprocess.Popen([sys.executable, str(ROOT / "tools" / "fake_ups.py"), "--port", NUT_PORT,
-                               "--sockdir", str(WORK / "state"), "--speed", SPEED])]
+                               "--sockdir", str(WORK / "state"), "--speed", SPEED] + A.fake)]
     if not A.no_demo:
         subprocess.run([sys.executable, str(ROOT / "tools" / "mkdemo.py"), str(WORK / "var")], check=True)
     settings = WORK / "var" / "settings.json"

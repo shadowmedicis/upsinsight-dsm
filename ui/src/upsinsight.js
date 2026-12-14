@@ -18,7 +18,7 @@
       stLow: 'Low battery · Shutdown imminent', stBypass: 'On bypass', stOff: 'UPS output off', stLost: 'UPS not reachable', stUnknown: 'Status unknown',
       fullyCharged: 'Battery fully charged', charging: 'Charging · {0} %', discharging: 'Discharging · {0} %',
       lastTestAgo: 'Last self-test {0} {1}', passedW: 'passed', failedW: 'failed', abortedW: 'aborted', warningW: 'with a warning',
-      quickTest: 'Quick test (10 s)', deepTest: 'Safe deep test…', mute: 'Mute the UPS beeper', muted: 'Beeper muted',
+      quickTest: 'Quick test (10 s)', deepTest: 'Safe deep test…', mute: 'Mute the UPS beeper', muted: 'Beeper muted', unmute: 'Turn the UPS beeper back on', unmuted: 'Beeper on',
       battery: 'Battery', charged: 'Charged', chargingPill: 'Charging', onBatteryPill: 'On battery', charge: 'charge',
       runtimeAtLoad: 'Runtime at current load', battVoltage: 'Battery voltage', nominal: '{0} V nominal', lowThreshold: 'Low-battery threshold',
       powerPath: 'Power path', input: 'Input', ups: 'UPS', output: 'Output', toNas: 'to NAS', line: 'Line', onBatt: 'Battery', bypass: 'Bypass', off: 'Off',
@@ -134,6 +134,9 @@
       r24h: '24 h', r7d: '7 days', r30d: '30 days', r90d: '90 days', r1y: '1 year', exportEvents: 'Export (CSV)',
       cOutages: 'Outages', cOutagesSub: '{0} on battery in total', cSags: 'Voltage sags', cSagsSub: 'lowest {0} V', cSwells: 'Voltage surges', cSwellsSub: 'highest {0} V',
       cFreq: 'Frequency incidents', cFreqSub: '{0}–{1} Hz', noneSub: 'none in this period',
+      cEnergy: 'Energy used', cEnergySub: 'over {0} measured', cAvgW: 'Average power', cAvgWSub: 'peak {0} W', cYear: 'Per year at this rate',
+      cCost: 'Cost over the period', cCostSub: 'at {0} per kWh', cCostOff: 'Set a price per kWh in Alerts & shutdown › Power quality.', cPerYear: '{0} per year',
+      estPower: 'est.: from the NAS power entered in the battery profile',
       voltChart: 'Input voltage', avgV: 'average', rangeV: 'min–max', limitsV: 'incident limits', onBattBand: 'on battery',
       freqChart: 'Input frequency', noFreq: 'This UPS does not report the input frequency.',
       incidentsT: 'Incidents', fAll: 'All', fOther: 'Other', inc_outage: 'Outage', inc_sag: 'Voltage sag', inc_swell: 'Voltage surge', inc_frequency: 'Frequency',
@@ -147,6 +150,7 @@
       storageUsed: 'Disk used: history {0} · debug log {1}', storageUsedStable: 'Disk used: history {0}', debugLog: 'Detailed debug log (beta)',
       debugHelp: 'Records the UPS readings, commands and test steps in debug.log (at most 8 MB). Send the diagnostic file with any problem report.',
       powerTitle: 'Power quality', sagL: 'Sag: more than', swellL: 'Surge: more than', belowNom: '% below nominal', aboveNom: '% above nominal',
+      priceL: 'Electricity price', perKwh: 'per kWh', curPh: '€', priceHelp: 'For the energy cost on Power events. 0 hides it.',
       freqL: 'Frequency off by more than', powerHelp: 'Nominal {0} V · {1} Hz, as the UPS reports. Recorded while on utility.',
       // events
       ev_onBattery: 'On battery — input {0} V', ev_onBatteryReason: 'On battery — {1}', ev_powerRestored: 'Utility power restored after {0}',
@@ -155,6 +159,9 @@
       ev_testResult: 'Self-test by the UPS: {0}', ev_testStarted: '{0} test started ({1})', ev_testDone: '{0} test {1}{2}', ev_sohLow: 'State of Health {0} %',
       ev_irHigh: 'Internal resistance up {0} %', ev_batteryOld: 'Battery is {0} old', ev_newBattery: 'New battery installed ({0})',
       ev_sag: 'Voltage sag: {0} V for {1}', ev_swell: 'Voltage surge: {0} V for {1}', ev_frequency: 'Frequency {0}–{1} Hz for {2}', ev_alarm: 'UPS alarm: {0}',
+      ev_outletOff: 'Outlet switched off by the UPS: {0}', ev_outletOn: 'Outlet switched back on: {0}',
+      outletOn: 'on', outletOff: 'off', outletEco: 'energy saving', outletMain: 'Main outlet', outletN: 'Outlet {0}',
+      ecoWarn: 'Energy saving is on: the UPS switches off {0} whenever the Main outlet draws less than {1} VA. Keep the NAS off these outlets.',
       manual: 'manual', scheduled: 'scheduled', passedEv: 'passed', ago: '{0} ago', inDays: 'in {0}',
       y: 'y', m: 'm', d: 'd', h: 'h', min: 'min', s: 's', quarter: 'Q{0} {1}',
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -167,7 +174,7 @@
       stLow: 'Batterie faible · Arrêt imminent', stBypass: 'En dérivation (bypass)', stOff: 'Sortie de l\'onduleur coupée', stLost: 'Onduleur injoignable', stUnknown: 'État inconnu',
       fullyCharged: 'Batterie chargée', charging: 'En charge · {0} %', discharging: 'En décharge · {0} %',
       lastTestAgo: 'Dernier autotest {0} {1}', passedW: 'réussi', failedW: 'échoué', abortedW: 'interrompu', warningW: 'avec avertissement',
-      quickTest: 'Test rapide (10 s)', deepTest: 'Test profond sûr…', mute: 'Couper le bip de l\'onduleur', muted: 'Bip coupé',
+      quickTest: 'Test rapide (10 s)', deepTest: 'Test profond sûr…', mute: 'Couper le bip de l\'onduleur', muted: 'Bip coupé', unmute: 'Réactiver le bip de l\'onduleur', unmuted: 'Bip réactivé',
       battery: 'Batterie', charged: 'Chargée', chargingPill: 'En charge', onBatteryPill: 'Sur batterie', charge: 'charge',
       runtimeAtLoad: 'Autonomie à la charge actuelle', battVoltage: 'Tension batterie', nominal: '{0} V nominal', lowThreshold: 'Seuil de batterie faible',
       powerPath: 'Chemin de l\'énergie', input: 'Entrée', ups: 'Onduleur', output: 'Sortie', toNas: 'vers le NAS', line: 'Secteur', onBatt: 'Batterie', bypass: 'Bypass', off: 'Coupé',
@@ -278,6 +285,9 @@
       r24h: '24 h', r7d: '7 jours', r30d: '30 jours', r90d: '90 jours', r1y: '1 an', exportEvents: 'Exporter (CSV)',
       cOutages: 'Coupures', cOutagesSub: '{0} sur batterie au total', cSags: 'Creux de tension', cSagsSub: 'minimum {0} V', cSwells: 'Surtensions', cSwellsSub: 'maximum {0} V',
       cFreq: 'Incidents de fréquence', cFreqSub: '{0}–{1} Hz', noneSub: 'aucun sur la période',
+      cEnergy: 'Énergie consommée', cEnergySub: 'sur {0} mesurés', cAvgW: 'Puissance moyenne', cAvgWSub: 'pic {0} W', cYear: 'Sur un an à ce rythme',
+      cCost: 'Coût sur la période', cCostSub: 'à {0} le kWh', cCostOff: 'Indiquez le prix du kWh dans Alertes et arrêt › Qualité du secteur.', cPerYear: '{0} par an',
+      estPower: 'est. : d\'après la puissance du NAS saisie dans le profil de batterie',
       voltChart: 'Tension d\'entrée', avgV: 'moyenne', rangeV: 'min–max', limitsV: 'seuils d\'incident', onBattBand: 'sur batterie',
       freqChart: 'Fréquence d\'entrée', noFreq: 'Cet onduleur ne transmet pas la fréquence d\'entrée.',
       incidentsT: 'Incidents', fAll: 'Tous', fOther: 'Autres', inc_outage: 'Coupure', inc_sag: 'Creux de tension', inc_swell: 'Surtension', inc_frequency: 'Fréquence',
@@ -290,6 +300,7 @@
       storageUsed: 'Espace utilisé : historique {0} · journal de débogage {1}', storageUsedStable: 'Espace utilisé : historique {0}', debugLog: 'Journal de débogage détaillé (bêta)',
       debugHelp: 'Enregistre les relevés de l\'onduleur, les commandes et les étapes des tests dans debug.log (8 Mo au plus). Joignez le fichier de diagnostic à tout signalement de problème.',
       powerTitle: 'Qualité du secteur', sagL: 'Creux : plus de', swellL: 'Surtension : plus de', belowNom: '% sous la valeur nominale', aboveNom: '% au-dessus de la valeur nominale',
+      priceL: 'Prix de l\'électricité', perKwh: 'le kWh', curPh: '€', priceHelp: 'Pour le coût de l\'énergie dans Événements secteur. 0 le masque.',
       freqL: 'Fréquence décalée de plus de', powerHelp: 'Nominal {0} V · {1} Hz, selon l\'onduleur. Enregistré quand l\'onduleur est sur secteur.',
       ev_onBattery: 'Sur batterie — entrée {0} V', ev_onBatteryReason: 'Sur batterie — {1}', ev_powerRestored: 'Secteur rétabli après {0}',
       ev_lowBattery: 'Batterie faible : {0} %, {1} min restantes', ev_replaceBattery: 'L\'onduleur demande le remplacement de la batterie', ev_linkLost: 'Liaison avec l\'onduleur perdue ({0})',
@@ -297,6 +308,9 @@
       ev_testResult: 'Autotest de l\'onduleur : {0}', ev_testStarted: 'Test {0} lancé ({1})', ev_testDone: 'Test {0} {1}{2}', ev_sohLow: 'État de santé {0} %',
       ev_irHigh: 'Résistance interne en hausse de {0} %', ev_batteryOld: 'La batterie a {0}', ev_newBattery: 'Nouvelle batterie installée ({0})',
       ev_sag: 'Creux de tension : {0} V pendant {1}', ev_swell: 'Surtension : {0} V pendant {1}', ev_frequency: 'Fréquence {0}–{1} Hz pendant {2}', ev_alarm: 'Alarme de l\'onduleur : {0}',
+      ev_outletOff: 'Prise coupée par l\'onduleur : {0}', ev_outletOn: 'Prise rallumée : {0}',
+      outletOn: 'allumée', outletOff: 'coupée', outletEco: 'économie d\'énergie', outletMain: 'Prise principale', outletN: 'Prise {0}',
+      ecoWarn: 'L\'économie d\'énergie est active : l\'onduleur coupe {0} dès que la prise principale consomme moins de {1} VA. N\'y branchez pas le NAS.',
       manual: 'manuel', scheduled: 'planifié', passedEv: 'réussi', ago: 'il y a {0}', inDays: 'dans {0}',
       y: 'a', m: 'm', d: 'j', h: 'h', min: 'min', s: 's', quarter: 'T{0} {1}',
       months: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
@@ -373,7 +387,7 @@
     '  <div class="upsi-card upsi-statusbar"><i class="upsi-led" :class="status.level"></i><div class="grow"><div class="upsi-status-title">{{ status.title }}</div><div class="upsi-muted upsi-small">{{ status.sub }}</div></div>',
     '    <button class="upsi-btn" :disabled="busy || !!can.quick" :title="whyNot(can.quick)" @click="startTest(\'quick\')"><svg viewBox="0 0 24 24" v-html="icons.bolt"></svg>{{ t.quickTest }}</button>',
     '    <button class="upsi-btn primary" :disabled="busy || !!can.deep" :title="whyNot(can.deep)" @click="go(\'tests\')">{{ t.deepTest }}</button>',
-    '    <button class="upsi-btn icon" :disabled="busy || !can.beeper || beeperOff" :title="beeperOff ? t.muted : t.mute" @click="mute"><svg viewBox="0 0 24 24" v-html="icons.mute"></svg></button></div>',
+    '    <button class="upsi-btn icon" :class="{on: beeperOff}" :disabled="busy || (beeperOff ? !can.beeperOn : !can.beeper)" :title="beeperOff ? (can.beeperOn ? t.unmute : t.muted) : t.mute" @click="mute"><svg viewBox="0 0 24 24" v-html="icons.mute"></svg></button></div>',
     '  <div v-if="!connected" class="upsi-card upsi-warnbox">{{ fmtT(\'lostText\', nut.error || nut.host) }}</div>',
     '  <div class="upsi-row3">',
     // battery
@@ -390,7 +404,9 @@
     '      <div class="upsi-node"><div class="upsi-muted">{{ t.output }}</div><b>{{ volt0(u.outV!=null ? u.outV : u.inV) }}</b><div class="upsi-small upsi-muted">{{ t.toNas }}</div></div></div>',
     '      <div class="upsi-loadline"><span>{{ t.load }} <b>{{ dash(u.loadPct) }} %</b></span><span class="upsi-muted">{{ u.nominalW ? fmtT(\'ofW\', dash(u.loadW), u.nominalW) : \'\' }}</span></div>',
     '      <div class="upsi-meter"><i :style="{width: Math.min(100, u.loadPct||0)+\'%\'}" :class="{hot: u.loadPct>80}"></i></div>',
-    '      <p class="upsi-small upsi-muted">{{ fmtT(\'transfers\', dash(u.transferLow), dash(u.transferHigh), state.transfers24h||0) }}</p></div>',
+    '      <p class="upsi-small upsi-muted">{{ fmtT(\'transfers\', dash(u.transferLow), dash(u.transferHigh), state.transfers24h||0) }}</p>',
+    '      <div v-if="outletRows.length" class="upsi-outlets upsi-small"><span v-for="o in outletRows" :key="o.n"><i class="upsi-led sm" :class="o.cls"></i> {{ o.name }}<template v-if="o.state"> · {{ o.state }}</template> <span v-if="o.eco" class="upsi-tag">{{ t.outletEco }}</span></span></div>',
+    '      <p v-if="ecoWarn" class="upsi-small upsi-warnbox upsi-note">{{ ecoWarn }}</p></div>',
     // health
     '    <div class="upsi-card"><div class="upsi-card-head"><h3>{{ t.healthCard }}</h3><span class="upsi-tag">{{ t.est }}</span></div>',
     '      <div class="upsi-soh"><b>{{ health.soh!=null ? health.soh+\'%\' : \'—\' }}</b> <span class="upsi-muted">{{ t.sohWord }} · {{ sohWord }}</span></div>',
@@ -520,6 +536,9 @@
     '  <div class="upsi-row4">',
     '    <div v-for="c in powerCards" :key="c.k" class="upsi-card upsi-sum" :class="{active: incFilter===c.k}" @click="incFilter = incFilter===c.k ? \'all\' : c.k"><span class="upsi-muted">{{ c.title }}</span><div class="upsi-big">{{ c.count }}</div><div class="upsi-small" :class="c.count ? \'warn\' : \'upsi-muted\'">{{ c.sub }}</div></div>',
     '  </div>',
+    '  <div v-if="energyCards.length" class="upsi-row4">',
+    '    <div v-for="c in energyCards" :key="c.k" class="upsi-card"><span class="upsi-muted">{{ c.title }}</span> <span v-if="c.est" class="upsi-tag" :title="t.estPower">{{ t.est }}</span><div class="upsi-big">{{ c.value }}</div><div class="upsi-small upsi-muted">{{ c.sub }}</div></div>',
+    '  </div>',
     '  <div class="upsi-card"><div class="upsi-card-head"><h3>{{ t.voltChart }}</h3><span class="upsi-legend"><i class="blue"></i>{{ t.avgV }} <i class="area"></i>{{ t.rangeV }} <i class="red dashed"></i>{{ t.limitsV }} <i class="band"></i>{{ t.onBattBand }}</span></div>',
     '    <svg v-if="vChart.avg" class="upsi-chart tall" viewBox="0 0 960 150" preserveAspectRatio="none"><g v-for="g in vChart.grid" :key="g.v"><line x1="40" x2="960" :y1="g.y" :y2="g.y" class="grid"/></g>',
     '      <rect v-for="(b,i) in vChart.bands" :key="\'b\'+i" :x="b.x" y="0" :width="b.w" height="150" class="band"/>',
@@ -601,7 +620,9 @@
     '    <div class="upsi-stack"><div class="upsi-card upsi-form"><h3>{{ t.powerTitle }}</h3><p class="upsi-muted upsi-small">{{ fmtT(\'powerHelp\', nominalV, nominalHz) }}</p>',
     '      <div class="upsi-field"><span>{{ t.sagL }}</span><input type="number" min="3" max="30" v-model.number="form.power.sagPct"><span class="upsi-muted">{{ t.belowNom }}</span></div>',
     '      <div class="upsi-field"><span>{{ t.swellL }}</span><input type="number" min="3" max="30" v-model.number="form.power.swellPct"><span class="upsi-muted">{{ t.aboveNom }}</span></div>',
-    '      <div class="upsi-field"><span>{{ t.freqL }}</span><input type="number" min="0.2" max="5" step="0.1" v-model.number="form.power.freqTol"> Hz</div></div></div>',
+    '      <div class="upsi-field"><span>{{ t.freqL }}</span><input type="number" min="0.2" max="5" step="0.1" v-model.number="form.power.freqTol"> Hz</div>',
+    '      <div class="upsi-field"><span>{{ t.priceL }}</span><input type="number" min="0" max="100" step="0.0001" v-model.number="form.power.price"><input type="text" maxlength="6" class="upsi-cur" v-model="form.power.currency" :placeholder="t.curPh"><span class="upsi-muted">{{ t.perKwh }}</span></div>',
+    '      <p class="upsi-muted upsi-small">{{ t.priceHelp }}</p></div></div>',
     '    <div class="upsi-stack"><div class="upsi-card upsi-form"><h3>{{ beta ? t.histTitle : t.histTitleStable }}</h3>',
     '      <div class="upsi-field"><span>{{ t.keepFor }}</span><input type="number" min="1" max="365" v-model.number="form.history.days"> {{ t.days }}</div>',
     '      <p class="upsi-muted upsi-small">{{ t.keepHelp }}</p>',
@@ -757,6 +778,33 @@
           { k: 'sag', title: t.cSags, count: sag.length, sub: sag.length && lo < Infinity ? fmt(t.cSagsSub, Math.round(lo)) : t.noneSub },
           { k: 'swell', title: t.cSwells, count: sw.length, sub: sw.length && hi > -Infinity ? fmt(t.cSwellsSub, Math.round(hi)) : t.noneSub },
           { k: 'frequency', title: t.cFreq, count: fr.length, sub: fr.length && flo < Infinity ? fmt(t.cFreqSub, flo.toFixed(1), fhi.toFixed(1)) : t.noneSub }
+        ];
+      },
+      outletRows: function () {
+        var t = this.t;
+        return (this.u.outlets || []).map(function (o) {
+          return { n: o.n, name: o.desc || (o.n ? fmt(t.outletN, o.n) : t.outletMain), eco: o.eco,
+            state: [o.status === 'off' ? t.outletOff : o.status === 'on' ? t.outletOn : '', o.w != null ? Math.round(o.w) + ' W' : o.va != null ? Math.round(o.va) + ' VA' : ''].filter(Boolean).join(' · '),
+            cls: o.status === 'off' ? 'warn' : o.status === 'on' ? 'good' : '' };
+        });
+      },
+      ecoWarn: function () {
+        var eco = this.outletRows.filter(function (o) { return o.eco; }).map(function (o) { return o.name; });
+        return eco.length ? fmt(this.t.ecoWarn, eco.join(', '), this.u.ecoThresholdVA != null ? this.u.ecoThresholdVA : '—') : '';
+      },
+      energyCards: function () {
+        var h = this.powerHist, t = this.t;
+        if (!h || !h.energyMinutes) return [];
+        var pw = (this.settings && this.settings.power) || {}, price = pw.price || 0, cur = pw.currency || '';
+        var money = function (x) { return (Math.round(x * 100) / 100).toFixed(2) + (cur ? ' ' + cur : ''); };
+        var kwh = h.energyWh / 1000, avgW = h.energyWh * 60 / h.energyMinutes, yearKwh = avgW * 8.766;
+        var kw = function (x) { return (x < 10 ? x.toFixed(2) : x < 100 ? x.toFixed(1) : Math.round(x)) + ' kWh'; };
+        var est = this.u.loadSource === 'profile';
+        return [
+          { k: 'energy', title: t.cEnergy, value: kw(kwh), sub: fmt(t.cEnergySub, h.energyMinutes >= 2880 ? Math.round(h.energyMinutes / 1440) + ' ' + t.days : this.durText(h.energyMinutes * 60)), est: est },
+          { k: 'avg', title: t.cAvgW, value: Math.round(avgW) + ' W', sub: fmt(t.cAvgWSub, Math.round(h.peakW || 0)), est: est },
+          { k: 'year', title: t.cYear, value: kw(yearKwh), sub: price > 0 ? fmt(t.cPerYear, money(yearKwh * price)) : '', est: est },
+          { k: 'cost', title: t.cCost, value: price > 0 ? money(kwh * price) : '—', sub: price > 0 ? fmt(t.cCostSub, price + (cur ? ' ' + cur : '')) : t.cCostOff, est: est && price > 0 }
         ];
       },
       incidentRows: function () {
@@ -1151,7 +1199,8 @@
       mute: function () {
         var self = this;
         this.busy = true;
-        api('POST', 'm=beeper', { command: this.can.beeper }).then(function (j) { self.busy = false; if (j.ok) self.say(self.t.muted); self.load(); });
+        var on = this.beeperOff;
+        api('POST', 'm=beeper', { command: on ? this.can.beeperOn : this.can.beeper }).then(function (j) { self.busy = false; if (j.ok) self.say(on ? self.t.unmuted : self.t.muted); self.load(); });
       },
       openSched: function () { var s = this.settings.tests; this.sched = { quick: s.quick, deep: s.deep, day: s.day, hour: s.hour }; },
       saveSched: function () {

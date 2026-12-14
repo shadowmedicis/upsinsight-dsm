@@ -201,3 +201,6 @@
 .upsi-cmdrow { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
 .upsi-cmdrow .upsi-cmdline { flex: 1; word-break: break-all; }
 .upsi-warnbox p.warn b { color: #b3261e; }
+
+.upsi-outlets { display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:8px; }
+.upsi-cur { width:56px; margin-left:6px; }

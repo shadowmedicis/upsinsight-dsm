@@ -483,6 +483,7 @@ int runCgi() {
         out["columns"] = h.get("columns");
         out["bucketS"] = h.get("bucketS");
         out["points"] = h.get("points");
+        for (const char* k : {"energyWh", "energyMinutes", "peakW"}) out[k] = h.get(k);
         reply(200, out);
         return 0;
     }

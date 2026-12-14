@@ -13,7 +13,7 @@ DSM tells you whether the NAS is on battery. UPS Insight also shows how healthy 
 - Power path from utility through the UPS to the NAS.
 - Charge, runtime, load in % and W, input and output voltage, frequency and battery voltage, when the UPS reports them.
 - Every status the UPS reports: on line, on battery, low battery, replace battery, overload, bypass, off, calibration, and AVR boost and trim. Also the UPS's own alarms (`ups.alarm`).
-- Beeper mute from the Overview.
+- Beeper mute from the Overview, and turning it back on.
 
 **Battery health** (values marked *est.* are computed by UPS Insight)
 - State of Health: the runtime the UPS reports at full charge, compared with a new pack of the same rating at the same load (Peukert model).
@@ -38,6 +38,11 @@ DSM tells you whether the NAS is on battery. UPS Insight also shows how healthy 
 - Each event records its start, end, duration and extreme value. Outages also record the charge used and their cause, from the UPS or inferred from the input voltage.
 - Per-minute history of voltage, frequency, load and charge, kept 1 day to 1 year (1 month by default).
 - Charts and CSV export.
+- Energy used over the period (kWh), average and peak power, the yearly figure and its cost at your price per kWh.
+
+**Outlets**
+- Outlet groups the UPS reports (Main outlet, Eaton PowerShare outlets, load segments) and their state, with an event when the UPS switches one off or on.
+- Eaton Ellipse ECO energy saving: shows which outlets the UPS cuts when the Main outlet draws less than its threshold, so the NAS is never plugged into one.
 
 **Alerts and settings**
 - DSM Notification Center alerts, so DSM's e-mail, SMS and push settings apply. Alerts cover: on battery and power restored, low battery and low runtime, replace battery, State of Health below a threshold, resistance rise, battery age, failed test, input voltage out of range, frequency deviations and lost link.
@@ -96,7 +101,7 @@ Requirements:
 
 ## Status
 
-**1.0.0**, in daily use on two NAS:
+**1.1.0**. Version 1.0.0 is in daily use on two NAS; 1.1.0 adds energy, outlet groups and turning the beeper back on, tested against the simulated Eaton and APC UPSs:
 
 | NAS | DSM | UPS | Role |
 |---|---|---|---|

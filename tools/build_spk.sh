@@ -13,9 +13,11 @@ VOLUME="${SPKSRC_VOLUME:-cdi-spksrc}"
 SPKSRC="${SPKSRC:-$ROOT/spksrc}"
 
 mkdir -p "$ROOT/build/spk"
+set --   # the spksrc clone, when there is one (its path may contain spaces)
+[ -d "$SPKSRC" ] && set -- -v "$SPKSRC:/host:ro"
 docker run --rm --platform linux/amd64 \
     -v "$VOLUME":/spksrc -v "$ROOT/build/spksrc":/pkg:ro -v "$ROOT/build/spk":/out \
-    $( [ -d "$SPKSRC" ] && echo "-v $SPKSRC:/host:ro" ) \
+    "$@" \
     -e ARCH="$ARCH" -w /spksrc "$IMAGE" sh -ec '
         if [ ! -f /spksrc/mk/spksrc.spk.mk ]; then
             [ -d /host ] || { echo "empty spksrc volume: set SPKSRC to a clone of SynoCommunity/spksrc"; exit 1; }

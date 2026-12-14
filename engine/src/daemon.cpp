@@ -532,7 +532,41 @@ private:
         if (mfr.empty()) mfr = var("device.mfr");
         d["model"] = model;
         d["mfr"] = mfr;
+        d["outlets"] = outlets();
+        // Ellipse ECO, Protection Station: outlet.power is not a reading but the energy-saving
+        // threshold (VA) of the main outlet; ECO-controlled outlets go off below it.
+        d["ecoThresholdVA"] = rw_.count("outlet.power") ? opt(num("outlet.power")) : Json();
         return d;
+    }
+
+    // Outlet groups as the driver reports them: the main outlet ("outlet.*"), then outlet.1, outlet.2...
+    // Eaton: Main outlet and PowerShare/load segments. Read-only, nothing here is ever switched.
+    Json outlets() const {
+        Json out = Json::array();
+        bool ecoThreshold = rw_.count("outlet.power") > 0;
+        for (int n = 0; n <= 9; n++) {
+            std::string p = n ? "outlet." + std::to_string(n) + "." : std::string("outlet.");
+            auto get = [&](const char* k) { return var((p + k).c_str()); };
+            std::string desc = get("desc"), status = get("status"), sw = get("switchable"), eco = get("ecocontrol");
+            if (desc.empty() && status.empty() && get("id").empty()) continue;
+            Json o = Json::object();
+            o["n"] = n;
+            o["desc"] = desc;
+            o["status"] = status;
+            o["switchable"] = sw == "yes";
+            // ECO control: the outlet goes off when the main outlet draws less than the threshold
+            bool ecoOn = eco.find("is ECO controlled") != std::string::npos ||
+                         (ecoThreshold && n >= 1 && rw_.count(p + "switchable") && sw == "yes");
+            o["eco"] = ecoOn;
+            if (!(n == 0 && ecoThreshold)) {
+                double va = toNum(get("power"), -1), w = toNum(get("realpower"), -1), a = toNum(get("current"), -1);
+                if (va >= 0) o["va"] = va;
+                if (w >= 0) o["w"] = w;
+                if (a >= 0) o["a"] = a;
+            }
+            out.push(o);
+        }
+        return out;
     }
 
     // DSM's own UPS settings (read-only). Key names to be confirmed on the NAS (B4).
@@ -706,6 +740,20 @@ private:
         std::string alarm = var("ups.alarm");
         if (alarm != prevAlarm_ && !alarm.empty()) addEvent(now, "warning", "alarm", arr({alarm}));
         prevAlarm_ = alarm;
+        // an outlet group switched on or off (Eaton PowerShare, ECO-controlled outlets, load segments)
+        std::map<int, std::string> outletNow;
+        for (const Json& o : dv.get("outlets").elems()) {
+            const std::string& st = o.get("status").str();
+            if (st.empty()) continue;
+            int n = (int)o.get("n").i();
+            outletNow[n] = st;
+            auto it = prevOutlets_.find(n);
+            if (it != prevOutlets_.end() && it->second != st) {
+                std::string name = o.get("desc").str().empty() ? (n ? "outlet " + std::to_string(n) : "main outlet") : o.get("desc").str();
+                addEvent(now, st == "off" ? "warning" : "info", st == "off" ? "outletOff" : "outletOn", arr({name, o.get("eco")}));
+            }
+        }
+        prevOutlets_ = outletNow;
         if (dv.get("inV").num(-1) > 0 && !ob) prevInV_ = dv.get("inV").num();
         if (dv.get("battV").num(-1) > 0 && !ob) prevBattV_ = dv.get("battV").num();
         // a test started from the UPS front panel or by DSM
@@ -1397,6 +1445,7 @@ private:
         can["deep"] = testBlocker("deep", dv);
         can["unplug"] = testBlocker("unplug", dv);
         can["beeper"] = !canCommand() ? "" : hasCmd("beeper.mute") ? "beeper.mute" : hasCmd("beeper.disable") ? "beeper.disable" : "";
+        can["beeperOn"] = canCommand() && hasCmd("beeper.enable") ? "beeper.enable" : "";   // alarm back on after a mute or disable
         can["setBatteryDate"] = canCommand() && rw_.count("battery.date") > 0;
         s["can"] = can;
         s["minVoltage"] = r1(minVoltage());
@@ -1559,6 +1608,7 @@ private:
     int lastProbeOk_ = -1;
     Json settings_, battery_, tests_, events_, lastHealth_, upsList_ = Json::array();
     NutClient nut_;
+    std::map<int, std::string> prevOutlets_;
     std::string upsName_, serverVersion_, lastError_, lastCommandResult_, prevTestResult_, prevAlarm_, lastDebugError_, lastSynoRaw_;
     std::map<std::string, Incident> incidents_;
     std::deque<Json> recentIncidents_;
